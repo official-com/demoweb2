@@ -1,508 +1,547 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium Personal Profile</title>
+    <title>VITALYZE | Premium Fitness & Wellness</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0f172a', /* Dark slate navy */
+                            navyLight: '#1e293b',
+                            teal: '#14b8a6', /* Teal 500 */
+                            aqua: '#06b6d4', /* Cyan 500 */
+                            lightBg: '#f8fafc',
+                            tealLight: '#f0fdfa'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(0,0,0,0.05)',
+                        'floating': '0 25px 50px -12px rgba(20, 184, 166, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        /* CSS Variables & Theme Setup */
-        :root {
-            --primary: #ffffff;
-            --secondary: #a1a1a6;
-            --bg-color: #000000;
-            --bg-glass: rgba(25, 25, 27, 0.6);
-            --bg-glass-hover: rgba(35, 35, 38, 0.8);
-            --border-color: rgba(255, 255, 255, 0.1);
-            --accent: #0066cc;
-            --gradient-1: linear-gradient(135deg, #ff2a85, #8a2387);
-            --gradient-2: linear-gradient(135deg, #00c6ff, #0072ff);
-            --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        /* Custom Utilities for gradients and specific elements */
+        .text-gradient {
+            background: linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-
-        [data-theme="light"] {
-            --primary: #1d1d1f;
-            --secondary: #86868b;
-            --bg-color: #f5f5f7;
-            --bg-glass: rgba(255, 255, 255, 0.6);
-            --bg-glass-hover: rgba(255, 255, 255, 0.8);
-            --border-color: rgba(0, 0, 0, 0.1);
-            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        .bg-gradient-brand {
+            background: linear-gradient(135deg, #14b8a6 0%, #06b6d4 100%);
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: var(--font-main);
+        .conic-progress {
+            background: conic-gradient(#14b8a6 78%, #e2e8f0 0);
         }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--primary);
-            overflow-x: hidden;
-            transition: background-color 0.5s ease, color 0.5s ease;
-            line-height: 1.5;
-        }
-
-        /* Typography */
-        h1, h2, h3, h4 { letter-spacing: -0.02em; font-weight: 600; }
-        h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 1.1; }
-        h2 { font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 2rem; }
-        p { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--secondary); margin-bottom: 1.5rem; }
-
-        /* Background Effects */
-        .bg-effects {
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            z-index: -1; pointer-events: none; overflow: hidden;
-        }
-        .blob {
-            position: absolute; border-radius: 50%; filter: blur(80px);
-            opacity: 0.5; animation: float 20s infinite alternate;
-        }
-        .blob-1 { top: -10%; left: -10%; width: 40vw; height: 40vw; background: var(--gradient-1); }
-        .blob-2 { bottom: -10%; right: -10%; width: 50vw; height: 50vw; background: var(--gradient-2); animation-delay: -10s; }
-        
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(10%, 10%) scale(1.1); }
-        }
-
-        /* Glassmorphism Utilities */
-        .glass {
-            background: var(--bg-glass);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
-        }
-        .glass:hover { background: var(--bg-glass-hover); }
-
-        /* Navigation */
-        nav {
-            position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
-            padding: 1rem 2rem; display: flex; justify-content: center;
-        }
-        .nav-container {
-            display: flex; justify-content: space-between; align-items: center;
-            width: 100%; max-width: 1200px; padding: 1rem 2rem; border-radius: 100px;
-        }
-        .logo { font-size: 1.5rem; font-weight: 700; cursor: pointer; text-decoration: none; color: var(--primary); }
-        .nav-links { display: flex; gap: 2rem; list-style: none; }
-        .nav-links a { color: var(--primary); text-decoration: none; font-weight: 500; transition: color 0.3s; }
-        .nav-links a:hover { color: var(--secondary); }
-        .theme-toggle {
-            background: none; border: none; color: var(--primary); font-size: 1.5rem;
-            cursor: pointer; transition: transform 0.3s;
-        }
-        .theme-toggle:hover { transform: rotate(15deg); }
-
-        /* Sections Layout */
-        section {
-            min-height: 100vh; padding: 8rem 2rem;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            max-width: 1400px; margin: 0 auto;
-        }
-        .section-content { width: 100%; }
-
-        /* Hero Section */
-        .hero { text-align: center; position: relative; }
-        .hero-img-container {
-            width: clamp(150px, 30vw, 250px); height: clamp(150px, 30vw, 250px);
-            margin: 0 auto 2rem; border-radius: 50%; padding: 5px;
-            background: linear-gradient(45deg, #ff2a85, #00c6ff);
-        }
-        .hero-img {
-            width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
-            border: 4px solid var(--bg-color);
-        }
-        .hero-tagline { font-size: 1.5rem; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600;}
-
-        /* Dual Profile Cards */
-        .dual-profiles {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem; margin-top: 4rem; width: 100%;
-        }
-        .profile-card {
-            padding: 3rem; text-align: center;
-            transform-style: preserve-3d; perspective: 1000px;
-        }
-        .profile-card img {
-            width: 150px; height: 150px; border-radius: 50%; margin-bottom: 1.5rem; object-fit: cover;
-        }
-        .social-icons { display: flex; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
-        .social-icons span {
-            width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1);
-            display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s;
-        }
-        .social-icons span:hover { background: var(--primary); color: var(--bg-color); transform: translateY(-3px); }
-
-        /* Timeline */
-        .timeline { position: relative; max-width: 800px; margin: 0 auto; padding: 2rem 0; }
-        .timeline::before {
-            content: ''; position: absolute; left: 50%; transform: translateX(-50%);
-            width: 2px; height: 100%; background: var(--border-color);
-        }
-        .timeline-item {
-            display: flex; justify-content: flex-end; padding-right: 50%;
-            position: relative; margin-bottom: 3rem;
-        }
-        .timeline-item:nth-child(even) { justify-content: flex-start; padding-right: 0; padding-left: 50%; }
-        .timeline-content {
-            width: 90%; padding: 2rem; position: relative;
-        }
-        .timeline-content::before {
-            content: ''; position: absolute; top: 30px; width: 20px; height: 20px;
-            background: var(--bg-color); border: 4px solid var(--primary); border-radius: 50%;
-        }
-        .timeline-item:nth-child(odd) .timeline-content::before { right: -10px; transform: translateX(100%); }
-        .timeline-item:nth-child(even) .timeline-content::before { left: -10px; transform: translateX(-100%); }
-        .timeline-date { font-weight: bold; color: var(--accent); margin-bottom: 0.5rem; display: block; }
-
-        /* Skills */
-        .skills-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;
-        }
-        .skill-card { padding: 2rem; }
-        .skill-header { display: flex; justify-content: space-between; margin-bottom: 1rem; }
-        .progress-bar { width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
-        .progress { height: 100%; background: var(--gradient-2); width: 0; transition: width 1.5s ease; }
-
-        /* Stats */
-        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
-        .stat-card { padding: 3rem 2rem; }
-        .stat-number { font-size: 3.5rem; font-weight: 700; background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-        /* Gallery */
-        .gallery-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem; auto-rows: 250px;
-        }
-        .gallery-item {
-            border-radius: 16px; overflow: hidden; position: relative; cursor: pointer;
-        }
-        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
-        .gallery-item:hover img { transform: scale(1.1); }
-        .gallery-overlay {
-            position: absolute; inset: 0; background: rgba(0,0,0,0.5); opacity: 0;
-            display: flex; align-items: center; justify-content: center; transition: opacity 0.3s;
-        }
-        .gallery-item:hover .gallery-overlay { opacity: 1; }
-
-        /* Contact */
-        .contact-container { display: flex; flex-wrap: wrap; gap: 4rem; width: 100%; }
-        .contact-info { flex: 1; min-width: 300px; }
-        .contact-form { flex: 2; min-width: 300px; padding: 3rem; }
-        .form-group { margin-bottom: 1.5rem; }
-        input, textarea {
-            width: 100%; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color);
-            border-radius: 12px; color: var(--primary); font-size: 1rem; outline: none; transition: 0.3s;
-        }
-        input:focus, textarea:focus { border-color: var(--primary); background: rgba(255,255,255,0.1); }
-        button {
-            padding: 1rem 2rem; background: var(--primary); color: var(--bg-color); border: none;
-            border-radius: 30px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.3s;
-        }
-        button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
-
-        /* Footer */
-        footer { padding: 3rem; text-align: center; border-top: 1px solid var(--border-color); }
-
-        /* Animations */
-        .reveal { opacity: 0; transform: translateY(50px); transition: all 1s ease; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-
-        /* Mobile Adjustments */
-        @media (max-width: 768px) {
-            .nav-links { display: none; } /* Add hamburger menu in real app */
-            .timeline::before { left: 20px; }
-            .timeline-item { justify-content: flex-start; padding-right: 0; padding-left: 50px; width: 100%; }
-            .timeline-item:nth-child(even) { padding-left: 50px; }
-            .timeline-content::before { left: -40px !important; transform: none !important; }
+        .blob-bg {
+            position: absolute;
+            background: linear-gradient(135deg, rgba(20,184,166,0.3) 0%, rgba(6,182,212,0.3) 100%);
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: 0;
         }
     </style>
 </head>
-<body>
+<body class="bg-brand-lightBg text-slate-800 font-sans antialiased overflow-x-hidden">
 
-    <div class="bg-effects">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-    </div>
-
-    <nav>
-        <div class="nav-container glass">
-            <a href="#" class="logo">Profile.</a>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#profiles">Profiles</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#work">Work</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">🌓</button>
-        </div>
-    </nav>
-
-    <section id="home" class="hero reveal">
-        <div class="hero-img-container">
-            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Profile Image" class="hero-img">
-        </div>
-        <h1>Creative Visionary</h1>
-        <p class="hero-tagline">Designing the future of digital experiences</p>
-        <p style="max-width: 600px; margin: 2rem auto;">I blend artistry with technology to build immersive, world-class interfaces that leave a lasting impact.</p>
-    </section>
-
-    <section id="about" class="reveal">
-        <h2>The Journey</h2>
-        <div class="glass" style="padding: 4rem; text-align: center;">
-            <p>With over a decade of experience crafting digital products, I specialize in creating premium, high-performance web applications that merge stunning aesthetics with seamless functionality.</p>
-            <p>My approach is rooted in modern minimalism, inspired by industry leaders, focusing on micro-interactions, fluid animations, and pixel-perfect design systems.</p>
-        </div>
-    </section>
-
-    <section id="profiles" class="reveal">
-        <h2>Dual Expertise</h2>
-        <div class="dual-profiles">
-            <div class="profile-card glass tilt-card">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=60" alt="Design Profile">
-                <h3>Design Director</h3>
-                <p>Creating visual languages and design systems for global brands.</p>
-                <div class="social-icons">
-                    <span>Be</span><span>Db</span><span>In</span>
+    <!-- HEADER -->
+    <header class="w-full bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center gap-2 cursor-pointer">
+                <div class="w-8 h-8 rounded-lg bg-gradient-brand flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-teal-500/30">
+                    V
                 </div>
+                <span class="font-extrabold tracking-wide text-brand-navy text-xl">VITALYZE</span>
             </div>
-            <div class="profile-card glass tilt-card">
-                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=60" alt="Tech Profile">
-                <h3>Lead Engineer</h3>
-                <p>Architecting robust, scalable front-end solutions.</p>
-                <div class="social-icons">
-                    <span>Gh</span><span>Tw</span><span>In</span>
-                </div>
+
+            <!-- Center Nav -->
+            <nav class="hidden md:flex items-center gap-8 font-medium text-slate-500 text-sm">
+                <a href="#" class="hover:text-brand-teal transition-colors">Programs</a>
+                <a href="#" class="hover:text-brand-teal transition-colors">Nutrition</a>
+                <a href="#" class="hover:text-brand-teal transition-colors">Coaching</a>
+                <a href="#" class="hover:text-brand-teal transition-colors">Success</a>
+                <a href="#" class="hover:text-brand-teal transition-colors">Pricing</a>
+            </nav>
+
+            <!-- Right CTA & Mobile Menu -->
+            <div class="flex items-center gap-4">
+                <a href="#" class="hidden sm:inline-block px-6 py-2.5 rounded-full bg-gradient-brand text-white font-medium text-sm shadow-md shadow-teal-500/20 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                    Start Free Trial
+                </a>
+                <button class="md:hidden text-brand-navy p-2">
+                    <i class="ph ph-list text-2xl"></i>
+                </button>
             </div>
         </div>
-    </section>
+    </header>
 
-    <section id="experience" class="reveal">
-        <h2>Experience</h2>
-        <div class="timeline">
-            <div class="timeline-item reveal">
-                <div class="timeline-content glass">
-                    <span class="timeline-date">2023 - Present</span>
-                    <h3>Creative Director</h3>
-                    <p>Leading design teams to build award-winning digital experiences.</p>
+    <!-- HERO SECTION -->
+    <section class="relative pt-20 pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- LEFT SIDE -->
+            <div class="relative z-10">
+                <h1 class="text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.1]">
+                    <span class="block text-brand-navy">STRONGER</span>
+                    <span class="block text-gradient">EVERY DAY.</span>
+                </h1>
+                <p class="mt-6 text-xl text-slate-500 max-w-lg leading-relaxed">
+                    Personalized training. Smarter nutrition. Real results that last.
+                </p>
+                
+                <div class="mt-10">
+                    <a href="#" class="inline-flex items-center gap-4 bg-brand-navy text-white rounded-full pl-8 pr-2 py-2 hover:bg-slate-800 transition-colors shadow-xl group">
+                        <span class="font-medium">Start Your Journey</span>
+                        <div class="w-10 h-10 rounded-full bg-gradient-brand flex items-center justify-center group-hover:scale-105 transition-transform">
+                            <i class="ph-bold ph-arrow-right"></i>
+                        </div>
+                    </a>
                 </div>
-            </div>
-            <div class="timeline-item reveal">
-                <div class="timeline-content glass">
-                    <span class="timeline-date">2020 - 2023</span>
-                    <h3>Senior Product Designer</h3>
-                    <p>Spearheaded the redesign of core user flows resulting in 200% engagement.</p>
-                </div>
-            </div>
-            <div class="timeline-item reveal">
-                <div class="timeline-content glass">
-                    <span class="timeline-date">2017 - 2020</span>
-                    <h3>Frontend Engineer</h3>
-                    <p>Developed high-performance web applications using modern JavaScript frameworks.</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <section id="skills" class="reveal">
-        <h2>Core Competencies</h2>
-        <div class="skills-grid" style="width: 100%;">
-            <div class="skill-card glass">
-                <div class="skill-header"><span>UI/UX Design</span><span>95%</span></div>
-                <div class="progress-bar"><div class="progress" data-width="95%"></div></div>
+                <div class="mt-12 flex items-center gap-4">
+                    <div class="flex -space-x-4">
+                        <img class="w-12 h-12 rounded-full border-2 border-brand-lightBg object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Member">
+                        <img class="w-12 h-12 rounded-full border-2 border-brand-lightBg object-cover" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="Member">
+                        <img class="w-12 h-12 rounded-full border-2 border-brand-lightBg object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Member">
+                        <div class="w-12 h-12 rounded-full border-2 border-brand-lightBg bg-brand-tealLight flex items-center justify-center text-brand-teal font-bold text-xs">
+                            +150k
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-600 font-medium leading-tight">
+                        Join 150K+ members<br>transforming their lives
+                    </p>
+                </div>
             </div>
-            <div class="skill-card glass">
-                <div class="skill-header"><span>Frontend Dev</span><span>90%</span></div>
-                <div class="progress-bar"><div class="progress" data-width="90%"></div></div>
-            </div>
-            <div class="skill-card glass">
-                <div class="skill-header"><span>Motion Graphics</span><span>85%</span></div>
-                <div class="progress-bar"><div class="progress" data-width="85%"></div></div>
-            </div>
-            <div class="skill-card glass">
-                <div class="skill-header"><span>3D Interaction</span><span>80%</span></div>
-                <div class="progress-bar"><div class="progress" data-width="80%"></div></div>
-            </div>
-        </div>
-    </section>
 
-    <section id="stats" class="reveal">
-        <div class="stats-grid" style="width: 100%;">
-            <div class="stat-card glass">
-                <div class="stat-number" data-target="150">0</div>
-                <p>Projects Delivered</p>
-            </div>
-            <div class="stat-card glass">
-                <div class="stat-number" data-target="12">0</div>
-                <p>Years Experience</p>
-            </div>
-            <div class="stat-card glass">
-                <div class="stat-number" data-target="45">0</div>
-                <p>Industry Awards</p>
-            </div>
-            <div class="stat-card glass">
-                <div class="stat-number" data-target="100">0</div>
-                <p>Happy Clients</p>
-            </div>
-        </div>
-    </section>
+            <!-- RIGHT SIDE -->
+            <div class="relative z-10 flex justify-center lg:justify-end mt-12 lg:mt-0">
+                <!-- Abstract Background Blobs -->
+                <div class="blob-bg w-[400px] h-[400px] top-10 right-10"></div>
+                <div class="blob-bg w-[300px] h-[300px] bottom-0 left-10 bg-brand-aqua/20"></div>
 
-    <section id="work" class="reveal">
-        <h2>Selected Works</h2>
-        <div class="gallery-grid" style="width: 100%;">
-            <div class="gallery-item glass"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=60" alt="Work 1"><div class="gallery-overlay"><h3>Project Alpha</h3></div></div>
-            <div class="gallery-item glass"><img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=60" alt="Work 2"><div class="gallery-overlay"><h3>Project Beta</h3></div></div>
-            <div class="gallery-item glass"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=60" alt="Work 3"><div class="gallery-overlay"><h3>Project Gamma</h3></div></div>
-            <div class="gallery-item glass"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=60" alt="Work 4"><div class="gallery-overlay"><h3>Project Delta</h3></div></div>
-        </div>
-    </section>
+                <!-- Main Image -->
+                <div class="relative w-full max-w-md rounded-[2.5rem] overflow-hidden shadow-2xl z-10">
+                    <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Athletic female" class="w-full h-[650px] object-cover object-center">
+                </div>
 
-    <section id="contact" class="reveal">
-        <h2>Let's Connect</h2>
-        <div class="contact-container">
-            <div class="contact-info glass" style="padding: 3rem;">
-                <h3>Get in touch</h3>
-                <p>Interested in collaborating or have a project in mind? Let's talk.</p>
-                <div style="margin-top: 2rem;">
-                    <p>📍 San Francisco, CA</p>
-                    <p>📧 hello@example.com</p>
-                    <p>📱 +1 (555) 123-4567</p>
+                <!-- Floating Progress Card -->
+                <div class="absolute -bottom-8 -left-4 lg:-left-12 w-72 bg-white/90 backdrop-blur-xl rounded-[2rem] p-6 shadow-floating z-20 border border-white">
+                    <h3 class="font-bold text-brand-navy mb-4">Today's Progress</h3>
+                    
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="relative w-16 h-16 rounded-full conic-progress flex items-center justify-center">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                                <span class="font-bold text-brand-navy text-sm">78%</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-500 font-medium">Great job!<br>Almost there.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Workout -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-brand-tealLight flex items-center justify-center text-brand-teal">
+                                    <i class="ph-fill ph-barbell"></i>
+                                </div>
+                                <span class="text-sm font-medium text-slate-600">Workout</span>
+                            </div>
+                            <span class="text-sm font-bold text-brand-navy">45 min</span>
+                        </div>
+                        <!-- Nutrition -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-brand-tealLight flex items-center justify-center text-brand-teal">
+                                    <i class="ph-fill ph-apple-logo"></i>
+                                </div>
+                                <span class="text-sm font-medium text-slate-600">Nutrition</span>
+                            </div>
+                            <span class="text-sm font-bold text-brand-navy">1600 kcal</span>
+                        </div>
+                        <!-- Water -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-brand-tealLight flex items-center justify-center text-brand-teal">
+                                    <i class="ph-fill ph-drop"></i>
+                                </div>
+                                <span class="text-sm font-medium text-slate-600">Water</span>
+                            </div>
+                            <span class="text-sm font-bold text-brand-navy">2.3 L</span>
+                        </div>
+                        <!-- Steps -->
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-brand-tealLight flex items-center justify-center text-brand-teal">
+                                    <i class="ph-fill ph-sneaker"></i>
+                                </div>
+                                <span class="text-sm font-medium text-slate-600">Steps</span>
+                            </div>
+                            <span class="text-sm font-bold text-brand-navy">8,342</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <form class="contact-form glass" onsubmit="event.preventDefault();">
-                <div class="form-group">
-                    <input type="text" placeholder="Name" required>
-                </div>
-                <div class="form-group">
-                    <input type="email" placeholder="Email" required>
-                </div>
-                <div class="form-group">
-                    <textarea rows="5" placeholder="Message" required></textarea>
-                </div>
-                <button type="submit">Send Message</button>
-            </form>
         </div>
     </section>
 
-    <footer>
-        <p>&copy; 2026 Personal Profile. All rights reserved.</p>
+    <!-- FEATURE SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="bg-brand-navy rounded-[3rem] p-12 lg:p-16 text-white shadow-2xl relative overflow-hidden">
+            <!-- Decorative accent -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-teal/10 rounded-full filter blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+            
+            <h2 class="text-brand-teal text-sm font-bold tracking-widest uppercase mb-12 flex items-center gap-2">
+                <span class="w-8 h-px bg-brand-teal"></span> Our Approach
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 relative z-10">
+                <!-- Feature 1 -->
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-slate-800/50 flex items-center justify-center border border-slate-700 mb-6">
+                        <i class="ph ph-user-focus text-brand-teal text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Personalized for You</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Custom plans tailored to your body, goals, and lifestyle.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-slate-800/50 flex items-center justify-center border border-slate-700 mb-6">
+                        <i class="ph ph-chalkboard-teacher text-brand-teal text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Expert Coaches</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Learn from certified trainers who guide you every step.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-slate-800/50 flex items-center justify-center border border-slate-700 mb-6">
+                        <i class="ph ph-chart-line-up text-brand-teal text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Track & Improve</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Smart tracking tools to monitor progress and stay motivated.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div>
+                    <div class="w-12 h-12 rounded-xl bg-slate-800/50 flex items-center justify-center border border-slate-700 mb-6">
+                        <i class="ph ph-plant text-brand-teal text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Total Wellness</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Fitness, nutrition, and mindset—balanced for a better you.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAM SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-extrabold text-brand-navy">CHOOSE YOUR PATH</h2>
+            <div class="w-20 h-1 bg-gradient-brand mx-auto mt-6 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Left Side Cards (4 Cards) -->
+            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft border border-slate-100 hover:shadow-lg transition-shadow group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fat Loss" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-brand-navy">
+                            12 Programs
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-brand-navy mb-2">Fat Loss</h3>
+                        <p class="text-slate-500 text-sm">Burn fat and build lean muscle.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft border border-slate-100 hover:shadow-lg transition-shadow group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Muscle Gain" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-brand-navy">
+                            14 Programs
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-brand-navy mb-2">Muscle Gain</h3>
+                        <p class="text-slate-500 text-sm">Build strength and increase performance.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft border border-slate-100 hover:shadow-lg transition-shadow group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Yoga & Mobility" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-brand-navy">
+                            10 Programs
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-brand-navy mb-2">Yoga & Mobility</h3>
+                        <p class="text-slate-500 text-sm">Improve flexibility and reduce stress.</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-soft border border-slate-100 hover:shadow-lg transition-shadow group">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Nutrition Plans" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-bold text-brand-navy">
+                            8 Plans
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-brand-navy mb-2">Nutrition Plans</h3>
+                        <p class="text-slate-500 text-sm">Eat smarter with custom meal plans.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Video Card -->
+            <div class="lg:col-span-1 h-full rounded-3xl overflow-hidden relative group cursor-pointer shadow-lg">
+                <img src="https://images.unsplash.com/photo-1552674605-15c2145bc118?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Male athlete running" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/50 to-transparent"></div>
+                
+                <!-- Play Button Center -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 text-white group-hover:bg-brand-teal group-hover:border-brand-teal transition-all duration-300 shadow-xl">
+                        <i class="ph-fill ph-play text-2xl ml-1"></i>
+                    </div>
+                </div>
+
+                <!-- Content Bottom -->
+                <div class="absolute bottom-0 left-0 p-8 w-full">
+                    <h3 class="text-2xl font-bold text-white mb-3 leading-tight">
+                        STRONG BODY.<br>STRONG MIND.<br>BETTER YOU.
+                    </h3>
+                    <p class="text-slate-300 text-sm flex items-center gap-2">
+                        <i class="ph-bold ph-video-camera"></i> Watch how our members achieve their best.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="bg-brand-tealLight rounded-[2.5rem] p-10 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-12 border border-brand-teal/10">
+            <!-- Left Title -->
+            <div class="lg:w-1/3">
+                <h2 class="text-3xl font-extrabold text-brand-navy leading-tight">
+                    RESULTS THAT<br>SPEAK FOR<br>THEMSELVES
+                </h2>
+                <div class="w-12 h-1.5 bg-brand-teal mt-6 rounded-full"></div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="lg:w-2/3 grid grid-cols-2 md:grid-cols-4 gap-8 w-full">
+                <!-- Stat 1 -->
+                <div>
+                    <i class="ph ph-users text-brand-teal text-3xl mb-4"></i>
+                    <h4 class="text-3xl font-extrabold text-brand-navy mb-1">150K+</h4>
+                    <p class="text-slate-500 text-sm font-medium">Happy Members</p>
+                </div>
+                <!-- Stat 2 -->
+                <div>
+                    <i class="ph ph-target text-brand-teal text-3xl mb-4"></i>
+                    <h4 class="text-3xl font-extrabold text-brand-navy mb-1">98%</h4>
+                    <p class="text-slate-500 text-sm font-medium">Success Rate</p>
+                </div>
+                <!-- Stat 3 -->
+                <div>
+                    <i class="ph ph-activity text-brand-teal text-3xl mb-4"></i>
+                    <h4 class="text-3xl font-extrabold text-brand-navy mb-1">25M+</h4>
+                    <p class="text-slate-500 text-sm font-medium">Workouts Completed</p>
+                </div>
+                <!-- Stat 4 -->
+                <div>
+                    <i class="ph ph-star text-brand-teal text-3xl mb-4"></i>
+                    <h4 class="text-3xl font-extrabold text-brand-navy mb-1">4.9/5</h4>
+                    <p class="text-slate-500 text-sm font-medium">Member Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTTOM CTA SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="bg-brand-navy rounded-[3rem] overflow-hidden shadow-2xl relative">
+            
+            <!-- Glowing dots decoration right -->
+            <div class="absolute top-10 right-10 grid grid-cols-4 gap-3 opacity-20 z-0">
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-teal"></div>
+            </div>
+            
+            <!-- Large abstract accent -->
+            <div class="absolute -right-32 -bottom-32 w-96 h-96 bg-brand-teal/20 rounded-full filter blur-[100px] z-0"></div>
+
+            <div class="grid lg:grid-cols-2 relative z-10">
+                <!-- Image Side -->
+                <div class="h-64 lg:h-auto w-full relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Woman with headphones" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent to-brand-navy lg:bg-gradient-to-l lg:from-brand-navy lg:to-transparent opacity-60 lg:opacity-100 mix-blend-multiply"></div>
+                </div>
+
+                <!-- Content Side -->
+                <div class="p-10 lg:p-16 xl:p-20 flex flex-col justify-center bg-brand-navy lg:bg-transparent">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-6">
+                        YOUR TRANSFORMATION<br>
+                        <span class="text-gradient">STARTS TODAY</span>
+                    </h2>
+                    <p class="text-slate-300 text-lg mb-10 max-w-md">
+                        Take the first step toward a healthier, stronger, and happier you.
+                    </p>
+                    <div>
+                        <a href="#" class="inline-flex items-center gap-4 bg-gradient-brand text-white rounded-full px-8 py-4 font-bold text-lg hover:shadow-lg hover:shadow-teal-500/30 transition-all hover:-translate-y-1 group">
+                            Get Started Free
+                            <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW CONTACT SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+            
+            <!-- Contact Info -->
+            <div>
+                <h2 class="text-4xl font-extrabold text-brand-navy mb-4">GET IN TOUCH</h2>
+                <div class="w-16 h-1.5 bg-gradient-brand rounded-full mb-8"></div>
+                <p class="text-lg text-slate-500 mb-10 leading-relaxed max-w-md">
+                    Have questions about our programs or need help getting started? Our team of wellness experts is here to support you.
+                </p>
+                
+                <div class="space-y-8">
+                    <!-- Detail 1 -->
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-tealLight flex items-center justify-center text-brand-teal shrink-0">
+                            <i class="ph-fill ph-envelope-simple text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-navy text-lg mb-1">Email Us</h4>
+                            <p class="text-slate-500 font-medium hover:text-brand-teal transition-colors cursor-pointer">hello@vitalyze.com</p>
+                        </div>
+                    </div>
+                    <!-- Detail 2 -->
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-tealLight flex items-center justify-center text-brand-teal shrink-0">
+                            <i class="ph-fill ph-phone text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-navy text-lg mb-1">Call Us</h4>
+                            <p class="text-slate-500 font-medium hover:text-brand-teal transition-colors cursor-pointer">+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <!-- Detail 3 -->
+                    <div class="flex items-start gap-5">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-tealLight flex items-center justify-center text-brand-teal shrink-0">
+                            <i class="ph-fill ph-map-pin text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-navy text-lg mb-1">Headquarters</h4>
+                            <p class="text-slate-500 font-medium">123 Wellness Avenue<br>New York, NY 10001</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form Card -->
+            <div class="bg-white rounded-[2.5rem] p-8 md:p-10 shadow-soft border border-slate-100 relative">
+                <!-- Abstract form element decoration -->
+                <div class="absolute -top-6 -right-6 w-20 h-20 bg-brand-teal/10 rounded-full blur-xl -z-10"></div>
+                
+                <form action="#" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-brand-navy mb-2">First Name</label>
+                            <input type="text" placeholder="John" class="w-full bg-slate-50 border border-slate-200 text-brand-navy rounded-2xl px-5 py-3.5 text-sm outline-none focus:border-brand-teal focus:ring-1 focus:ring-brand-teal transition-all placeholder:text-slate-400">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-brand-navy mb-2">Last Name</label>
+                            <input type="text" placeholder="Doe" class="w-full bg-slate-50 border border-slate-200 text-brand-navy rounded-2xl px-5 py-3.5 text-sm outline-none focus:border-brand-teal focus:ring-1 focus:ring-brand-teal transition-all placeholder:text-slate-400">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-brand-navy mb-2">Email Address</label>
+                        <input type="email" placeholder="john@example.com" class="w-full bg-slate-50 border border-slate-200 text-brand-navy rounded-2xl px-5 py-3.5 text-sm outline-none focus:border-brand-teal focus:ring-1 focus:ring-brand-teal transition-all placeholder:text-slate-400">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-brand-navy mb-2">How can we help?</label>
+                        <textarea rows="4" placeholder="Tell us about your fitness goals..." class="w-full bg-slate-50 border border-slate-200 text-brand-navy rounded-2xl px-5 py-3.5 text-sm outline-none focus:border-brand-teal focus:ring-1 focus:ring-brand-teal transition-all placeholder:text-slate-400 resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-brand text-white font-bold text-sm md:text-base rounded-2xl px-8 py-4 shadow-md shadow-teal-500/20 hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 group">
+                        Send Message
+                        <i class="ph-bold ph-paper-plane-tilt group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-100 py-12 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded bg-brand-teal flex items-center justify-center text-white font-bold text-xs">V</div>
+                <span class="font-extrabold tracking-wide text-brand-navy text-lg">VITALYZE</span>
+            </div>
+            <p class="text-slate-500 text-sm font-medium">© 2026 Vitalyze Fitness. All rights reserved.</p>
+            <div class="flex items-center gap-4 text-slate-400">
+                <a href="#" class="hover:text-brand-teal transition-colors"><i class="ph-fill ph-instagram-logo text-2xl"></i></a>
+                <a href="#" class="hover:text-brand-teal transition-colors"><i class="ph-fill ph-twitter-logo text-2xl"></i></a>
+                <a href="#" class="hover:text-brand-teal transition-colors"><i class="ph-fill ph-youtube-logo text-2xl"></i></a>
+            </div>
+        </div>
     </footer>
 
-    <script>
-        // Theme Toggle
-        const themeToggle = document.getElementById('themeToggle');
-        const html = document.documentElement;
-        
-        // Check local storage for theme
-        const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) {
-            html.setAttribute('data-theme', savedTheme);
-        }
-
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-        });
-
-        // Scroll Reveal Animation
-        const reveals = document.querySelectorAll('.reveal');
-        
-        function revealOnScroll() {
-            const windowHeight = window.innerHeight;
-            const elementVisible = 100;
-
-            reveals.forEach(reveal => {
-                const elementTop = reveal.getBoundingClientRect().top;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveal.classList.add('active');
-                }
-            });
-
-            // Animate progress bars when skills section is visible
-            const skillsSection = document.getElementById('skills');
-            if (skillsSection && skillsSection.getBoundingClientRect().top < windowHeight - elementVisible) {
-                document.querySelectorAll('.progress').forEach(bar => {
-                    bar.style.width = bar.getAttribute('data-width');
-                });
-            }
-
-            // Animate numbers when stats section is visible
-            const statsSection = document.getElementById('stats');
-            if (statsSection && statsSection.getBoundingClientRect().top < windowHeight - elementVisible && !statsSection.classList.contains('counted')) {
-                statsSection.classList.add('counted');
-                document.querySelectorAll('.stat-number').forEach(counter => {
-                    const target = +counter.getAttribute('data-target');
-                    const duration = 2000;
-                    const increment = target / (duration / 16);
-                    let current = 0;
-
-                    const updateCounter = () => {
-                        current += increment;
-                        if (current < target) {
-                            counter.innerText = Math.ceil(current);
-                            requestAnimationFrame(updateCounter);
-                        } else {
-                            counter.innerText = target + (target > 100 ? '+' : '');
-                        }
-                    };
-                    updateCounter();
-                });
-            }
-        }
-
-        window.addEventListener('scroll', revealOnScroll);
-        // Trigger once on load
-        revealOnScroll();
-
-        // 3D Tilt Effect for Profile Cards
-        const tiltCards = document.querySelectorAll('.tilt-card');
-        
-        tiltCards.forEach(card => {
-            card.addEventListener('mousemove', e => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                
-                const rotateX = ((y - centerY) / centerY) * -10;
-                const rotateY = ((x - centerX) / centerX) * 10;
-                
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-            });
-            
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
-                card.style.transition = 'transform 0.5s ease';
-            });
-            
-            card.addEventListener('mouseenter', () => {
-                card.style.transition = 'none';
-            });
-        });
-
-        // Mouse follow blob effect
-        const blob1 = document.querySelector('.blob-1');
-        const blob2 = document.querySelector('.blob-2');
-        
-        document.addEventListener('mousemove', (e) => {
-            const x = e.clientX / window.innerWidth;
-            const y = e.clientY / window.innerHeight;
-            
-            blob1.style.transform = `translate(${x * 50}px, ${y * 50}px)`;
-            blob2.style.transform = `translate(${x * -50}px, ${y * -50}px)`;
-        });
-    </script>
 </body>
 </html>
